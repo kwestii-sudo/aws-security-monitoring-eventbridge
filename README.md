@@ -17,9 +17,9 @@
 
 **Author:** Kelvin Westbrook II · **Regions:** `us-west-1`, `us-east-1` · **Completed:** December 2026
 
-**Evidence:** [Architecture](architecture/aws-eventbridge-architecture.svg) · [Screenshot index](screenshots/README.md) · [Redacted video demonstration](demos/07-cloudtrail-iam-event-analysis-redacted.mp4)
+**Evidence:** [Architecture](architecture/aws-eventbridge-architecture.svg) · [Screenshot index](screenshots/README.md) · [Redacted video demonstration](07-cloudtrail-iam-event-analysis-redacted.mp4)
 
-> **Evidence status:** Inline screenshot paths are prepared. The redacted PNGs and MP4 must be uploaded to their respective folders before the image previews and video link work. No unredacted originals are intended for public upload.
+> **Screenshot evidence:** 27 redacted PNG screenshots are displayed inline beneath the corresponding implementation steps. A redacted MP4 demonstration is linked in Step 2.
 
 ## Project overview
 
@@ -59,23 +59,23 @@ I used the AWS CLI already installed in CloudShell, verified my IAM identity and
 
 **AWS CLI version, identity check and selected region.**
 
-![AWS CLI version, identity check and selected region.](screenshots/01-aws-cli-verification.png)
+![AWS CLI version, identity check and selected region.](01-aws-cli-verification.png)
 
 **Created the dedicated audit-log bucket.**
 
-![Created the dedicated audit-log bucket.](screenshots/02-s3-bucket-creation.png)
+![Created the dedicated audit-log bucket.](02-s3-bucket-creation.png)
 
 **CloudTrail service permissions for bucket ACL checks and log delivery.**
 
-![CloudTrail service permissions for bucket ACL checks and log delivery.](screenshots/03-cloudtrail-s3-bucket-policy.png)
+![CloudTrail service permissions for bucket ACL checks and log delivery.](03-cloudtrail-s3-bucket-policy.png)
 
 **Resolved the initial access-denied error and confirmed active logging.**
 
-![Resolved the initial access-denied error and confirmed active logging.](screenshots/04-cloudtrail-logging-verification.png)
+![Resolved the initial access-denied error and confirmed active logging.](04-cloudtrail-logging-verification.png)
 
 **Verified a compressed CloudTrail log object reached S3.**
 
-![Verified a compressed CloudTrail log object reached S3.](screenshots/05-cloudtrail-s3-log-delivery.png)
+![Verified a compressed CloudTrail log object reached S3.](05-cloudtrail-s3-log-delivery.png)
 
 ### 2. Investigate CloudTrail event history
 
@@ -83,13 +83,13 @@ I queried management events using `lookup-events` and investigated my own `Creat
 
 **Recent CloudTrail API activity.**
 
-![Recent CloudTrail API activity.](screenshots/06-cloudtrail-event-history.png)
+![Recent CloudTrail API activity.](06-cloudtrail-event-history.png)
 
 **Successful CreateBucket event and its structured metadata.**
 
-![Successful CreateBucket event and its structured metadata.](screenshots/08-cloudtrail-create-bucket-event.png)
+![Successful CreateBucket event and its structured metadata.](08-cloudtrail-create-bucket-event.png)
 
-**Video demonstration:** [Watch the redacted CloudTrail IAM event analysis (MP4)](demos/07-cloudtrail-iam-event-analysis-redacted.mp4). The short video demonstrates querying and inspecting a CloudTrail event.
+**Video demonstration:** [Watch the redacted CloudTrail IAM event analysis (MP4)](07-cloudtrail-iam-event-analysis-redacted.mp4). The short video demonstrates querying and inspecting a CloudTrail event.
 
 ### 3. Build the automated alert pipeline
 
@@ -97,23 +97,23 @@ I created the `security-alerts` SNS topic, confirmed an email subscription and a
 
 **Confirmed SNS subscription after correcting the email parameter.**
 
-![Confirmed SNS subscription after correcting the email parameter.](screenshots/09-sns-topic-subscription.png)
+![Confirmed SNS subscription after correcting the email parameter.](09-sns-topic-subscription.png)
 
 **SNS subscription confirmation.**
 
-![SNS subscription confirmation.](screenshots/10-sns-email-confirmation.png)
+![SNS subscription confirmation.](10-sns-email-confirmation.png)
 
 **Configured EventBridge publishing permission.**
 
-![Configured EventBridge publishing permission.](screenshots/11a-sns-eventbridge-publishing-policy.png)
+![Configured EventBridge publishing permission.](11a-sns-eventbridge-publishing-policy.png)
 
 **Verified the applied SNS topic policy.**
 
-![Verified the applied SNS topic policy.](screenshots/11b-sns-eventbridge-publishing-policy.png)
+![Verified the applied SNS topic policy.](11b-sns-eventbridge-publishing-policy.png)
 
 **Verified the event pattern and SNS target.**
 
-![Verified the event pattern and SNS target.](screenshots/12-eventbridge-rule-and-target-verification.png)
+![Verified the event pattern and SNS target.](12-eventbridge-rule-and-target-verification.png)
 
 **Security group event pattern:**
 
@@ -131,19 +131,19 @@ I created a dedicated test security group and added an inbound TCP/22 rule from 
 
 **Successful test addition of unrestricted inbound SSH.**
 
-![Successful test addition of unrestricted inbound SSH.](screenshots/13-security-group-misconfiguration.png)
+![Successful test addition of unrestricted inbound SSH.](13-security-group-misconfiguration.png)
 
 **First matching alert email (redacted excerpts).**
 
-<img src="screenshots/14-sns-security-alert-email.png" alt="First matching alert email (redacted excerpts)." width="620" />
+<img src="14-sns-security-alert-email.png" alt="First matching alert email (redacted excerpts)." width="620" />
 
 **Revoked the initial rule and verified the expanded EventBridge state.**
 
-![Revoked the initial rule and verified the expanded EventBridge state.](screenshots/15-eventbridge-updated-rule-state.png)
+![Revoked the initial rule and verified the expanded EventBridge state.](15-eventbridge-updated-rule-state.png)
 
 **Second distinct alert after updating the rule state (redacted excerpts).**
 
-<img src="screenshots/16-eventbridge-second-security-alert.png" alt="Second distinct alert after updating the rule state (redacted excerpts)." width="620" />
+<img src="16-eventbridge-second-security-alert.png" alt="Second distinct alert after updating the rule state (redacted excerpts)." width="620" />
 
 ### 5. Secret Mission — IAM access key detection
 
@@ -151,39 +151,39 @@ I extended the existing CloudTrail trail to multiple regions. Because global IAM
 
 **Verified the multi-region trail configuration and global service events.**
 
-![Verified the multi-region trail configuration and global service events.](screenshots/17-cloudtrail-multi-region-configuration.png)
+![Verified the multi-region trail configuration and global service events.](17-cloudtrail-multi-region-configuration.png)
 
 **Configured the IAM CreateAccessKey detection rule in us-east-1.**
 
-![Configured the IAM CreateAccessKey detection rule in us-east-1.](screenshots/18-iam-access-key-detection-rule.png)
+![Configured the IAM CreateAccessKey detection rule in us-east-1.](18-iam-access-key-detection-rule.png)
 
 **Configured the receiving rule and existing SNS target in us-west-1.**
 
-![Configured the receiving rule and existing SNS target in us-west-1.](screenshots/19-iam-cross-region-relay-rule.png)
+![Configured the receiving rule and existing SNS target in us-west-1.](19-iam-cross-region-relay-rule.png)
 
 **Created the forwarding role and inline permissions policy.**
 
-![Created the forwarding role and inline permissions policy.](screenshots/20a-iam-cross-region-role-permissions.png)
+![Created the forwarding role and inline permissions policy.](20a-iam-cross-region-role-permissions.png)
 
 **Restricted trust to the source EventBridge rule.**
 
-![Restricted trust to the source EventBridge rule.](screenshots/20b-iam-cross-region-role-trust-policy.png)
+![Restricted trust to the source EventBridge rule.](20b-iam-cross-region-role-trust-policy.png)
 
 **Attached the temporary customer-managed access-key policy.**
 
-![Attached the temporary customer-managed access-key policy.](screenshots/21-temporary-iam-policy.png)
+![Attached the temporary customer-managed access-key policy.](21-temporary-iam-policy.png)
 
 **Created and immediately deleted the test key.**
 
-![Created and immediately deleted the test key.](screenshots/22-iam-test-access-key-creation-deletion.png)
+![Created and immediately deleted the test key.](22-iam-test-access-key-creation-deletion.png)
 
 **Received a CreateAccessKey email (redacted excerpts).**
 
-<img src="screenshots/23-iam-access-key-security-alert.png" alt="Received a CreateAccessKey email (redacted excerpts)." width="620" />
+<img src="23-iam-access-key-security-alert.png" alt="Received a CreateAccessKey email (redacted excerpts)." width="620" />
 
 **Verified AccessKeyMetadata was empty.**
 
-![Verified AccessKeyMetadata was empty.](screenshots/24-iam-access-key-deletion-verification.png)
+![Verified AccessKeyMetadata was empty.](24-iam-access-key-deletion-verification.png)
 
 **IAM event pattern:**
 
@@ -203,11 +203,11 @@ I removed targets and deleted all three project rules, deleted the SNS topic and
 
 **Removed the remaining relay, SNS topic, trail and audit log objects.**
 
-![Removed the remaining relay, SNS topic, trail and audit log objects.](screenshots/25a-cloudtrail-and-s3-log-cleanup.png)
+![Removed the remaining relay, SNS topic, trail and audit log objects.](25a-cloudtrail-and-s3-log-cleanup.png)
 
 **Verified successful bucket and test security group deletion.**
 
-![Verified successful bucket and test security group deletion.](screenshots/25b-s3-bucket-and-security-group-deletion.png)
+![Verified successful bucket and test security group deletion.](25b-s3-bucket-and-security-group-deletion.png)
 
 ## Troubleshooting and lessons learned
 
