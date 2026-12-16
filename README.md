@@ -237,6 +237,7 @@ The project took approximately two days including breaks and troubleshooting. Th
 
 ## References and attribution
 
+- [My completed NextWork project documentation — Security Monitoring with EventBridge](https://nextwork.ai/kelvin-wii/docs/d8dbf8df-e0e5-4435-9af0-b78d37a0d3ca?s=yyu6dzmj) — my original lab write-up and reflections.
 - [NextWork — Security Monitoring with EventBridge](https://nextwork.ai/projects/d8dbf8df-e0e5-4435-9af0-b78d37a0d3ca) — guided lab and reflection reference.
 - [AWS CloudTrail documentation](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
 - [Amazon EventBridge documentation](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html)
