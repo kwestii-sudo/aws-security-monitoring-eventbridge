@@ -1,3 +1,5 @@
 # Video demonstration
 
-Upload `07-cloudtrail-iam-event-analysis-redacted.mp4` to this folder. This is a redacted demonstration of CloudTrail event investigation in CloudShell.
+[Watch the redacted CloudTrail IAM event analysis (MP4)](../07-cloudtrail-iam-event-analysis-redacted.mp4).
+
+This demonstration shows CloudTrail event investigation in AWS CloudShell.
